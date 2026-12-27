@@ -480,14 +480,10 @@ self.onmessage = async (event) => {
       return;
     }
     if (type === "load-bundled") {
-      const stored = await loadStoredSource(sourceKeyForBundled(event.data.url));
-      const loaded = stored || await (async () => {
-        post("progress", { message: "Downloading bundled GTFS archive...", progress: 10 });
-        return fetchArchive(event.data.url);
-      })();
-      if (stored) {
-        post("progress", { message: "Loading bundled GTFS archive from browser storage...", progress: 10 });
-      }
+      // An explicit server load must bypass IndexedDB: the deployed SNCF GTFS
+      // archive may have changed since the last visit.
+      post("progress", { message: "Downloading the latest SNCF GTFS archive...", progress: 10 });
+      const loaded = await fetchArchive(event.data.url);
       archiveBytes = loaded.bytes;
       sourceMeta = loaded.meta;
       await buildOrLoadContext(normalizedConfig(event.data.config));
