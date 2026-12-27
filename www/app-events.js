@@ -472,7 +472,7 @@ for (const input of [
 
 writeConfig(state.config);
 saveSettings();
-setTimelinePlaceholder("Checking browser storage for a saved GTFS archive...");
-setStatus("Checking browser storage for a saved GTFS archive.", 5, "loading");
+setTimelinePlaceholder("Downloading the latest SNCF GTFS archive...");
+setStatus("Downloading the latest SNCF GTFS archive.", 5, "loading");
 setBusy(true);
-worker.postMessage({ type: "load-last-source", config: state.config });
+worker.postMessage({ type: "load-bundled", url: SERVER_GTFS_URL, config: state.config });
