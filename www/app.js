@@ -556,4 +556,4 @@ export const app = {
   writeConfig,
 };
 
-import("./app-events.js?v=0.23");
+import("./app-events.js?v=0.24");
