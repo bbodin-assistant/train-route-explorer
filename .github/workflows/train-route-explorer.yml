@@ -43,19 +43,7 @@ jobs:
       - name: Install wasm-pack
         run: cargo install wasm-pack --locked --version 0.15.0
 
-      - name: Compute GTFS cache key
-        id: gtfs-cache-key
-        run: echo "period=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
-
-      - name: Restore SNCF GTFS cache
-        id: gtfs-cache
-        uses: actions/cache@v4
-        with:
-          path: .ci-cache/sncf-gtfs.zip
-          key: sncf-gtfs-${{ runner.os }}-${{ steps.gtfs-cache-key.outputs.period }}
-
-      - name: Download SNCF GTFS archive
-        if: steps.gtfs-cache.outputs.cache-hit != 'true'
+      - name: Download latest SNCF GTFS archive
         run: |
           mkdir -p .ci-cache
           curl --fail --location --retry 3 \
