@@ -128,7 +128,7 @@ const state = {
   refreshTimer: null,
 };
 
-const worker = new Worker(`./worker.js?route-protocol=${ROUTE_PROTOCOL_VERSION}`, { type: "module" });
+const worker = new Worker(`./worker.js?route-protocol=${ROUTE_PROTOCOL_VERSION}&archive-refresh=1`, { type: "module" });
 
 const $ = (selector) => document.querySelector(selector);
 
